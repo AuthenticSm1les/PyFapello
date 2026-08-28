@@ -8,6 +8,12 @@ from .database import Database
 
 class FappeloScraper:
     BASE_URL: str = "https://fapello.com/ajax/model/{name}/"
+    HEADERS: dict[str, str] = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+        )
+    }
 
     def __init__(self, link: str) -> None:
         self.link = link
@@ -20,9 +26,11 @@ class FappeloScraper:
 
     async def get_response(self, url: str) -> str:
         sem = asyncio.Semaphore(10)
-        async with sem, aiohttp.ClientSession() as session, session.get(
+        async with sem, aiohttp.ClientSession(headers=self.HEADERS) as session, session.get(
             url
         ) as response:
+            if response.status != 200:
+                return ""
             return await response.text()
 
     async def fetch_urls(self) -> list[str]:

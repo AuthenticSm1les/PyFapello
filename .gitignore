@@ -119,6 +119,12 @@ celerybeat.pid
 # SageMath parsed files
 *.sage.py
 
+# Fapello downloads / local database
+fapello.db
+/eva-elfie-36/
+/evaelfie-2/
+/evaelfiefree-1/
+
 # Environments
 .env
 .venv
